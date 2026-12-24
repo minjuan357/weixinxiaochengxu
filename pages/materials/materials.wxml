@@ -1,0 +1,94 @@
+<!-- pages/materials/materials.wxml —— 资料库 -->
+<view class="page">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索真题、笔记、讲义"
+        value="{{keyword}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="category-item {{activeCategory === item ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-cat="{{item}}"
+      bindtap="switchCategory"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 统计 -->
+  <view class="stat-line">
+    <text>共 {{total}} 份资料</text>
+    <text>已收藏 {{collectedCount}} 份</text>
+  </view>
+
+  <!-- 资料列表 -->
+  <view class="card list-card">
+    <view wx:if="{{list.length === 0}}" class="empty">没有找到相关资料，换个关键词试试～</view>
+    <view
+      class="material-item"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="openDetail"
+    >
+      <view class="material-icon">{{item.typeIcon}}</view>
+      <view class="material-info">
+        <view class="material-title">{{item.title}}</view>
+        <view class="material-meta">
+          <text class="tag">{{item.category}}</text>
+          <text class="meta-text">{{item.type}} · {{item.size}}</text>
+        </view>
+        <view class="material-desc">{{item.desc}}</view>
+        <view class="material-foot">
+          <text class="muted">🔥 {{item.downloads}} 次下载 · {{item.updated}}</text>
+          <text
+            class="collect {{item.collected ? 'collected' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="toggleCollect"
+          >{{item.collected ? '★ 已收藏' : '☆ 收藏'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资料详情弹层 -->
+  <view class="mask" wx:if="{{selected}}" bindtap="closeDetail">
+    <view class="detail-panel" catchtap="noop">
+      <view class="panel-head">
+        <text class="panel-icon">{{selected.typeIcon}}</text>
+        <text class="panel-close" bindtap="closeDetail">✕</text>
+      </view>
+      <view class="panel-title">{{selected.title}}</view>
+      <view class="panel-tags">
+        <text class="tag">{{selected.category}}</text>
+        <text class="tag tag-gray">{{selected.type}}</text>
+      </view>
+      <view class="panel-desc">{{selected.desc}}</view>
+      <view class="panel-info">
+        <view class="panel-info-row"><text>文件大小</text><text>{{selected.size}}</text></view>
+        <view class="panel-info-row"><text>下载次数</text><text>{{selected.downloads}}</text></view>
+        <view class="panel-info-row"><text>更新时间</text><text>{{selected.updated}}</text></view>
+      </view>
+      <view class="panel-actions">
+        <button class="ghost-btn panel-btn" bindtap="preview">在线预览</button>
+        <button
+          class="primary-btn panel-btn"
+          data-id="{{selected.id}}"
+          bindtap="toggleCollect"
+        >{{selected.collected ? '取消收藏' : '收藏资料'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

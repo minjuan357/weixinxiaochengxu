@@ -1,0 +1,207 @@
+/* pages/examDetail/examDetail.wxss —— 考证详情样式 */
+
+.page {
+  padding-bottom: 40rpx;
+}
+
+.detail-hero {
+  background: linear-gradient(160deg, #4A6CF7 0%, #7B8CFF 100%);
+  padding: 48rpx 32rpx 64rpx;
+  color: #FFFFFF;
+  border-radius: 0 0 48rpx 48rpx;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1rpx solid rgba(255, 255, 255, 0.35);
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.hero-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin: 18rpx 0 24rpx;
+  line-height: 1.35;
+}
+
+.hero-count {
+  display: flex;
+  align-items: baseline;
+}
+
+.num {
+  font-size: 76rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 26rpx;
+  margin-left: 12rpx;
+  opacity: 0.9;
+}
+
+.hero-status {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.card {
+  margin-top: -24rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F0F2F8;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: #8A94A6;
+  font-size: 26rpx;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  flex: 1;
+  text-align: right;
+  font-size: 26rpx;
+  color: #1F2637;
+}
+
+.info-value.highlight {
+  color: #4A6CF7;
+  font-weight: 600;
+}
+
+.subject-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.subject-item {
+  width: 48%;
+  display: flex;
+  align-items: center;
+  background: #F8FAFF;
+  border-radius: 16rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.subject-item:nth-child(odd) {
+  margin-right: 4%;
+}
+
+.subject-index {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #4A6CF7;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.subject-name {
+  font-size: 24rpx;
+  line-height: 1.35;
+}
+
+.paragraph {
+  font-size: 27rpx;
+  color: #4A5366;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.tip-card {
+  background: #FFFBF2;
+}
+
+.link-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.link {
+  font-size: 24rpx;
+  color: #4A6CF7;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 28rpx 40rpx;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -8rpx 24rpx rgba(31, 38, 55, 0.06);
+}
+
+.custom-actions {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.custom-actions button {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 14rpx 0;
+}
+
+.custom-actions .ghost-btn {
+  margin-right: 16rpx;
+}
+
+.danger-btn {
+  background: #FFF0F1;
+  color: #E04555;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  padding: 14rpx 0;
+  border: none;
+  line-height: 1.4;
+}
+
+.danger-btn::after {
+  border: none;
+}
+
+.bottom-space {
+  height: 220rpx;
+}
+
+.empty-page {
+  padding: 160rpx 60rpx;
+  text-align: center;
+}
+
+.empty-emoji {
+  font-size: 80rpx;
+}
+
+.empty-text {
+  margin: 24rpx 0 40rpx;
+  color: #8A94A6;
+}
+
+.back-btn {
+  width: 300rpx;
+  margin: 0 auto;
+}

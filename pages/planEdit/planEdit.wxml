@@ -1,0 +1,135 @@
+<!-- pages/planEdit/planEdit.wxml —— 自建 / 编辑考证计划表单 -->
+<view class="page">
+
+  <view class="form-hero">
+    <view class="hero-title">{{isEdit ? '编辑我的考证计划' : '自建考证计划'}}</view>
+    <view class="hero-sub">填写报名与考试节点，自动生成倒计时和日历标记</view>
+  </view>
+
+  <view class="card form-card">
+    <view class="section-title"><text>基本信息</text></view>
+
+    <view class="form-row">
+      <text class="form-label">考试名称 <text class="required">*</text></text>
+      <input
+        class="form-input"
+        placeholder="如：英语四级（CET-4）"
+        maxlength="30"
+        value="{{name}}"
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">考试类别</text>
+      <picker
+        mode="selector"
+        range="{{categories}}"
+        value="{{categoryIndex}}"
+        bindchange="onCategoryChange"
+      >
+        <view class="form-picker">{{categories[categoryIndex]}} <text class="picker-arrow">›</text></view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">考试地点</text>
+      <input
+        class="form-input"
+        placeholder="如：学校教学楼考点（可不填）"
+        maxlength="60"
+        value="{{place}}"
+        bindinput="onInput"
+        data-field="place"
+      />
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="section-title"><text>时间安排</text></view>
+
+    <view class="form-row">
+      <text class="form-label">报名开始 <text class="required">*</text></text>
+      <picker
+        mode="date"
+        value="{{signStart}}"
+        bindchange="onDateChange"
+        data-field="signStart"
+      >
+        <view class="form-picker {{signStart ? '' : 'placeholder'}}">{{signStart || '请选择日期'}} <text class="picker-arrow">›</text></view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">报名结束 <text class="required">*</text></text>
+      <picker
+        mode="date"
+        value="{{signEnd}}"
+        bindchange="onDateChange"
+        data-field="signEnd"
+      >
+        <view class="form-picker {{signEnd ? '' : 'placeholder'}}">{{signEnd || '请选择日期'}} <text class="picker-arrow">›</text></view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">考试日期 <text class="required">*</text></text>
+      <picker
+        mode="date"
+        value="{{examDate}}"
+        bindchange="onDateChange"
+        data-field="examDate"
+      >
+        <view class="form-picker {{examDate ? '' : 'placeholder'}}">{{examDate || '请选择日期'}} <text class="picker-arrow">›</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="section-title"><text>补充信息</text></view>
+
+    <view class="form-row column">
+      <text class="form-label">考试科目</text>
+      <textarea
+        class="form-textarea"
+        placeholder="多个科目用顿号或逗号隔开，如：听力、阅读、写作"
+        maxlength="200"
+        value="{{subjectsText}}"
+        bindinput="onInput"
+        data-field="subjectsText"
+      />
+    </view>
+
+    <view class="form-row column">
+      <text class="form-label">考试简介</text>
+      <textarea
+        class="form-textarea"
+        placeholder="简单记录考试用途或报名要求"
+        maxlength="300"
+        value="{{intro}}"
+        bindinput="onInput"
+        data-field="intro"
+      />
+    </view>
+
+    <view class="form-row column">
+      <text class="form-label">备考建议</text>
+      <textarea
+        class="form-textarea"
+        placeholder="给自己定个小目标，比如每周刷一套真题"
+        maxlength="300"
+        value="{{tips}}"
+        bindinput="onInput"
+        data-field="tips"
+      />
+    </view>
+  </view>
+
+  <view class="error-tip" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+  <view class="save-hint">保存后将自动加入「我的考证计划」，可在详情页随时修改或删除。</view>
+
+  <view class="bottom-bar">
+    <button class="primary-btn" bindtap="save">{{isEdit ? '保存修改' : '创建计划'}}</button>
+  </view>
+  <view class="bottom-space"></view>
+</view>

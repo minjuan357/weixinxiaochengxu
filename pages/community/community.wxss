@@ -1,0 +1,245 @@
+/* pages/community/community.wxss —— 考友圈样式 */
+
+.page {
+  padding-bottom: 40rpx;
+}
+
+.hero {
+  background: linear-gradient(160deg, #4A6CF7 0%, #7B8CFF 100%);
+  padding: 48rpx 32rpx 40rpx;
+  border-radius: 0 0 48rpx 48rpx;
+  color: #FFFFFF;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.hero-date {
+  font-size: 24rpx;
+  opacity: 0.85;
+  margin-top: 8rpx;
+}
+
+.stat-row {
+  display: flex;
+  margin-top: 36rpx;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 24rpx;
+  padding: 24rpx 0;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 46rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 20rpx;
+  opacity: 0.85;
+  margin-top: 6rpx;
+}
+
+.checkin-card {
+  margin-top: -20rpx;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  background: #F8FAFF;
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+}
+
+.input-label {
+  font-size: 26rpx;
+  color: #5A6478;
+}
+
+.minutes-input {
+  flex: 1;
+  text-align: right;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #4A6CF7;
+  height: 52rpx;
+}
+
+.input-unit {
+  font-size: 24rpx;
+  color: #8A94A6;
+  margin-left: 8rpx;
+}
+
+.content-input {
+  width: 100%;
+  min-height: 110rpx;
+  background: #F8FAFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin: 20rpx 0;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+/* 排行榜 */
+.board-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F2F4F9;
+}
+
+.board-item:last-child {
+  border-bottom: none;
+}
+
+.rank {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #F2F4F9;
+  color: #8A94A6;
+  font-size: 24rpx;
+  font-weight: 700;
+  margin-right: 18rpx;
+}
+
+.rank-1 {
+  background: #FFF1D6;
+  color: #E8A000;
+}
+
+.rank-2 {
+  background: #EEF1F6;
+  color: #7C8798;
+}
+
+.rank-3 {
+  background: #FDEEE6;
+  color: #D97A4A;
+}
+
+.board-info {
+  flex: 1;
+}
+
+.board-name {
+  font-size: 27rpx;
+  font-weight: 500;
+}
+
+.me-tag {
+  display: inline-block;
+  background: #4A6CF7;
+  color: #FFFFFF;
+  font-size: 18rpx;
+  padding: 0 8rpx;
+  border-radius: 6rpx;
+  margin-left: 8rpx;
+}
+
+.board-minutes {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #4A6CF7;
+}
+
+.board-unit {
+  font-size: 20rpx;
+  color: #8A94A6;
+  font-weight: 400;
+}
+
+/* 动态 */
+.feed-item {
+  display: flex;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #F2F4F9;
+}
+
+.feed-item:last-child {
+  border-bottom: none;
+}
+
+.feed-avatar {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A6CF7, #8E9BFF);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.feed-body {
+  flex: 1;
+}
+
+.feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feed-author {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.feed-date {
+  font-size: 20rpx;
+  color: #A6B0C3;
+}
+
+.feed-content {
+  font-size: 26rpx;
+  color: #3E4759;
+  margin: 8rpx 0;
+  line-height: 1.55;
+}
+
+.feed-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feed-minutes {
+  font-size: 22rpx;
+  color: #8A94A6;
+}
+
+.like {
+  font-size: 24rpx;
+  color: #8A94A6;
+  padding: 4rpx 10rpx;
+}
+
+.like.liked {
+  color: #F45B69;
+}
+
+.footer-tip {
+  text-align: center;
+  font-size: 20rpx;
+  color: #B4BCCB;
+  margin-top: 12rpx;
+}

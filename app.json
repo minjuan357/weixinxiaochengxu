@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/materials/materials",
+    "pages/community/community",
+    "pages/mistakes/mistakes",
+    "pages/mine/mine",
+    "pages/examDetail/examDetail",
+    "pages/planEdit/planEdit"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4A6CF7",
+    "navigationBarTitleText": "考证通关锦囊",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F7FB",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8A94A6",
+    "selectedColor": "#4A6CF7",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "考证日历",
+        "iconPath": "images/tabbar/calendar.png",
+        "selectedIconPath": "images/tabbar/calendar_active.png"
+      },
+      {
+        "pagePath": "pages/materials/materials",
+        "text": "资料库",
+        "iconPath": "images/tabbar/materials.png",
+        "selectedIconPath": "images/tabbar/materials_active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "考友圈",
+        "iconPath": "images/tabbar/community.png",
+        "selectedIconPath": "images/tabbar/community_active.png"
+      },
+      {
+        "pagePath": "pages/mistakes/mistakes",
+        "text": "错题本",
+        "iconPath": "images/tabbar/mistakes.png",
+        "selectedIconPath": "images/tabbar/mistakes_active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

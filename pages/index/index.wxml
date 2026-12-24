@@ -1,0 +1,181 @@
+<!-- pages/index/index.wxml —— 首页：倒计时 + 日历 + 快捷入口 -->
+<view class="page">
+
+  <!-- 顶部渐变区域 -->
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="hello">Hi，闵娟</view>
+        <view class="hello-sub">{{todayLabel}} · 今天也要加油呀</view>
+      </view>
+      <view class="plan-badge" bindtap="goTab" data-url="../mine/mine">
+        <text class="plan-num">{{myExamCount}}</text>
+        <text class="plan-label">我的考证</text>
+      </view>
+    </view>
+
+    <!-- 最近考试倒计时 -->
+    <view class="countdown-card" wx:if="{{nearest}}" bindtap="goDetail" data-id="{{nearest.id}}">
+      <view class="cd-left">
+        <view class="cd-tag">{{nearest.category}}</view>
+        <view class="cd-name">{{nearest.name}}</view>
+        <view class="cd-meta">考试日期 {{nearest.examDate}} · {{nearest.signText}}</view>
+      </view>
+      <view class="cd-right">
+        <text class="cd-num">{{nearest.days}}</text>
+        <text class="cd-unit">天后开考</text>
+      </view>
+    </view>
+    <view class="countdown-card empty-cd" wx:else>
+      <text>暂时没有进行中的考试，点击日历查看详情</text>
+    </view>
+  </view>
+
+  <!-- 日历卡片 -->
+  <view class="card calendar-card">
+    <view class="cal-head">
+      <view class="cal-nav" bindtap="prevMonth">‹</view>
+      <view class="cal-title">{{monthLabel}}</view>
+      <view class="cal-nav" bindtap="nextMonth">›</view>
+    </view>
+    <view class="today-line">
+      <text class="today-text">今天是 {{today}}</text>
+      <text class="back-today" bindtap="backToday">回到今天</text>
+    </view>
+
+    <view class="week-row">
+      <text class="week-cell" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="grid">
+      <view
+        class="day-cell {{item.empty ? 'is-empty' : ''}} {{item.isToday ? 'is-today' : ''}}"
+        wx:for="{{cells}}"
+        wx:key="key"
+        bindtap="tapDay"
+        data-date="{{item.date}}"
+      >
+        <text class="day-num">{{item.day}}</text>
+        <view class="dot {{item.mark}}" wx:if="{{item.mark}}"></view>
+      </view>
+    </view>
+
+    <view class="legend">
+      <view class="legend-item"><view class="dot sign"></view><text>报名起止</text></view>
+      <view class="legend-item"><view class="dot exam"></view><text>考试日</text></view>
+      <view class="legend-item"><view class="today-sample"></view><text>今天</text></view>
+    </view>
+    <view class="legend-tip">点任意日期可查看当天报名 / 考试安排</view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="card">
+    <view class="section-title">
+      <text>快捷入口</text>
+    </view>
+    <view class="quick-row">
+      <view class="quick-item" bindtap="goTab" data-url="../materials/materials">
+        <view class="quick-icon icon-blue">📚</view>
+        <text class="quick-name">资料库</text>
+        <text class="quick-desc">真题 · 笔记</text>
+      </view>
+      <view class="quick-item" bindtap="goTab" data-url="../community/community">
+        <view class="quick-icon icon-orange">🔥</view>
+        <text class="quick-name">考友圈</text>
+        <text class="quick-desc">打卡 · PK</text>
+      </view>
+      <view class="quick-item" bindtap="goTab" data-url="../mistakes/mistakes">
+        <view class="quick-icon icon-green">📝</view>
+        <text class="quick-name">错题本</text>
+        <text class="quick-desc">拍照 · 归类</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全部考证（点击进入详情页加入 / 移出计划，或自建新计划） -->
+  <view class="card">
+    <view class="section-title">
+      <text>全部考证</text>
+      <text class="create-plan-btn" bindtap="goCreatePlan">＋ 新建计划</text>
+    </view>
+    <view
+      class="plan-item"
+      wx:for="{{allExams}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="plan-dot"></view>
+      <view class="plan-info">
+        <view class="plan-name">{{item.name}}<text class="custom-badge" wx:if="{{item.custom}}">自建</text></view>
+        <view class="muted">{{item.examDate}} · {{item.category}}</view>
+      </view>
+      <text class="join-tag {{item.joined ? 'joined' : ''}}">{{item.joined ? '已加入' : '加入计划'}}</text>
+    </view>
+  </view>
+
+  <!-- 我的考证计划 -->
+  <view class="card">
+    <view class="section-title">
+      <text>我的考证计划</text>
+      <text class="more" bindtap="goTab" data-url="../mine/mine">查看全部 ›</text>
+    </view>
+    <view wx:if="{{myExamList.length === 0}}" class="empty">还没有加入考证计划，去日历里挑一个或点「＋ 新建计划」吧～</view>
+    <view
+      class="plan-item"
+      wx:for="{{myExamList}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="plan-dot"></view>
+      <view class="plan-info">
+        <view class="plan-name">{{item.name}}<text class="custom-badge" wx:if="{{item.custom}}">自建</text></view>
+        <view class="muted">{{item.examDate}} · {{item.category}}</view>
+      </view>
+      <view class="plan-days">
+        <text class="plan-days-num">{{item.days}}</text>
+        <text class="plan-days-unit">天</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-tip">数据仅保存在本机 · 不使用云服务</view>
+
+  <!-- 日历日期详情弹层 -->
+  <view class="mask" wx:if="{{showDayPopup && dayPopup}}" bindtap="closeDayPopup">
+    <view class="day-panel" catchtap="noop">
+      <view class="day-panel-head">
+        <view>
+          <view class="day-panel-title">{{dayPopup.dateLabel}}</view>
+          <view class="day-panel-sub" wx:if="{{dayPopup.isToday}}">今天 · 合理安排复习节奏</view>
+        </view>
+        <text class="day-close" bindtap="closeDayPopup">×</text>
+      </view>
+
+      <view wx:if="{{dayPopup.events.length === 0}}" class="day-empty">
+        <view class="day-empty-text">这一天没有报名或考试安排</view>
+        <button class="ghost-btn day-create-btn" bindtap="goCreatePlan">＋ 在这天创建考试计划</button>
+      </view>
+
+      <view wx:else>
+        <view
+          class="day-event"
+          wx:for="{{dayPopup.events}}"
+          wx:key="key"
+          bindtap="goDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="day-event-top">
+            <text class="event-badge {{item.type}}">{{item.typeLabel}}</text>
+            <text class="event-name">{{item.name}}<text class="custom-badge" wx:if="{{item.custom}}">自建</text></text>
+          </view>
+          <view class="muted">{{item.category}} · {{item.signText}}</view>
+        </view>
+        <button class="ghost-btn day-create-btn" bindtap="goCreatePlan">＋ 在这天创建考试计划</button>
+      </view>
+
+      <button class="primary-btn day-ok-btn" bindtap="closeDayPopup">知道了</button>
+    </view>
+  </view>
+</view>

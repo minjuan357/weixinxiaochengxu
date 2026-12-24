@@ -1,0 +1,135 @@
+<!-- pages/mistakes/mistakes.wxml —— 错题本 -->
+<view class="page">
+
+  <!-- 顶部统计 -->
+  <view class="hero">
+    <view class="hero-row">
+      <view>
+        <view class="hero-title">错题本</view>
+        <view class="hero-sub">拍照归档 · 按知识点复习</view>
+      </view>
+      <view class="hero-stat">
+        <text class="hero-num">{{masteredCount}}/{{total}}</text>
+        <text class="hero-label">已掌握</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 科目筛选 -->
+  <scroll-view class="subject-scroll" scroll-x enable-flex>
+    <view
+      class="subject-chip {{activeSubject === item ? 'active' : ''}}"
+      wx:for="{{subjects}}"
+      wx:key="*this"
+      data-subject="{{item}}"
+      bindtap="switchSubject"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 错题列表 -->
+  <view class="card list-card">
+    <view wx:if="{{list.length === 0}}" class="empty">
+      这个科目还没有错题，点击右下角“＋”添加第一道吧～
+    </view>
+    <view class="mistake-item" wx:for="{{list}}" wx:key="id">
+      <view class="mistake-top">
+        <view class="mistake-tags">
+          <text class="tag">{{item.subject}}</text>
+          <text class="kp">{{item.knowledgePoint}}</text>
+        </view>
+        <text class="status {{item.mastered ? 'done' : ''}}">{{item.mastered ? '已掌握' : '待复习'}}</text>
+      </view>
+
+      <image
+        class="mistake-image"
+        wx:if="{{item.image}}"
+        src="{{item.image}}"
+        mode="aspectFill"
+        bindtap="previewImage"
+        data-src="{{item.image}}"
+      ></image>
+      <view class="mistake-image placeholder" wx:else>
+        <text class="placeholder-icon">📷</text>
+        <text class="placeholder-text">未上传图片</text>
+      </view>
+
+      <view class="mistake-note" wx:if="{{item.note}}">{{item.note}}</view>
+
+      <view class="mistake-foot">
+        <text class="muted">{{item.date}}</text>
+        <view class="actions">
+          <text class="action" data-id="{{item.id}}" bindtap="toggleMastered">{{item.mastered ? '重新复习' : '标记掌握'}}</text>
+          <text class="action danger" data-id="{{item.id}}" bindtap="removeMistake">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮新增按钮 -->
+  <view class="fab" bindtap="openForm">＋</view>
+
+  <!-- 新增错题弹层 -->
+  <view class="mask" wx:if="{{showForm}}" bindtap="closeForm">
+    <view class="form-panel" catchtap="noop">
+      <view class="form-head">
+        <text class="form-title">添加错题</text>
+        <text class="form-close" bindtap="closeForm">✕</text>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">科目</text>
+        <picker
+          class="picker"
+          mode="selector"
+          range="{{form.subjectOptions}}"
+          value="{{form.subjectIndex}}"
+          bindchange="onSubjectChange"
+        >
+          <view class="picker-value">{{form.subjectOptions[form.subjectIndex]}} ▾</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">知识点</text>
+        <picker
+          class="picker"
+          mode="selector"
+          range="{{form.knowledgePoints}}"
+          value="{{form.kpIndex}}"
+          bindchange="onKpChange"
+        >
+          <view class="picker-value">{{form.knowledgePoints[form.kpIndex]}} ▾</view>
+        </picker>
+      </view>
+
+      <view class="form-block">
+        <text class="form-label">错题图片</text>
+        <view class="upload-box" wx:if="{{!form.image}}" bindtap="chooseImage">
+          <text class="upload-icon">＋</text>
+          <text class="upload-text">拍照 / 从相册选择</text>
+        </view>
+        <view class="preview-box" wx:else>
+          <image class="preview-image" src="{{form.image}}" mode="aspectFill"></image>
+          <text class="remove-image" bindtap="removeImage">重新选择</text>
+        </view>
+      </view>
+
+      <view class="form-block">
+        <text class="form-label">错题笔记</text>
+        <textarea
+          class="note-input"
+          placeholder="记录错误原因、正确思路或易错点（选填）"
+          value="{{form.note}}"
+          bindinput="onNoteInput"
+          maxlength="200"
+          auto-height
+        ></textarea>
+      </view>
+
+      <view class="form-actions">
+        <button class="ghost-btn form-btn" bindtap="closeForm">取消</button>
+        <button class="primary-btn form-btn" bindtap="saveMistake">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

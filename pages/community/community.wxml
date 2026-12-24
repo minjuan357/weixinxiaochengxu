@@ -1,0 +1,100 @@
+<!-- pages/community/community.wxml —— 考友圈 -->
+<view class="page">
+
+  <!-- 顶部统计 -->
+  <view class="hero">
+    <view class="hero-title">今天也要坚持学习呀</view>
+    <view class="hero-date">{{today}}</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <text class="stat-num">{{streak}}</text>
+        <text class="stat-label">连续打卡（天）</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{totalHours}}</text>
+        <text class="stat-label">累计学习（小时）</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{myRank}}</text>
+        <text class="stat-label">当前排名</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打卡卡片 -->
+  <view class="card checkin-card">
+    <view class="section-title">
+      <text>{{todayChecked ? '今日已打卡，可更新记录' : '今日学习打卡'}}</text>
+      <text class="more">累计 {{totalDays}} 天</text>
+    </view>
+    <view class="checkin-form">
+      <view class="input-row">
+        <text class="input-label">学习时长</text>
+        <input
+          class="minutes-input"
+          type="number"
+          placeholder="0"
+          value="{{minutesInput}}"
+          bindinput="onMinutesInput"
+        />
+        <text class="input-unit">分钟</text>
+      </view>
+      <textarea
+        class="content-input"
+        placeholder="今天学了什么？记录一下吧（选填）"
+        value="{{contentInput}}"
+        bindinput="onContentInput"
+        maxlength="80"
+        auto-height
+      ></textarea>
+      <button class="primary-btn" bindtap="submitCheckin">
+        {{todayChecked ? '更新今日打卡' : '立即打卡'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 排行榜 -->
+  <view class="card">
+    <view class="section-title">
+      <text>学习时长排行榜</text>
+      <text class="more">TOP 6</text>
+    </view>
+    <view class="board-item" wx:for="{{leaderboard}}" wx:key="name">
+      <view class="rank rank-{{item.rank}}">{{item.rank}}</view>
+      <view class="board-info">
+        <view class="board-name">{{item.name}}<text class="me-tag" wx:if="{{item.isMe}}">我</text></view>
+        <view class="muted">连续打卡 {{item.streak}} 天</view>
+      </view>
+      <view class="board-minutes">{{item.minutes}}<text class="board-unit"> 分钟</text></view>
+    </view>
+  </view>
+
+  <!-- 动态列表 -->
+  <view class="card">
+    <view class="section-title">
+      <text>考友动态</text>
+      <text class="more">最新 10 条</text>
+    </view>
+    <view wx:if="{{feed.length === 0}}" class="empty">还没有动态，快来发布第一条打卡吧～</view>
+    <view class="feed-item" wx:for="{{feed}}" wx:key="id">
+      <view class="feed-avatar">{{item.avatarChar}}</view>
+      <view class="feed-body">
+        <view class="feed-head">
+          <text class="feed-author">{{item.author}}</text>
+          <text class="feed-date">{{item.date}}</text>
+        </view>
+        <view class="feed-content">{{item.content}}</view>
+        <view class="feed-foot">
+          <text class="feed-minutes">⏱ 学习 {{item.minutes}} 分钟</text>
+          <text
+            class="like {{item.liked ? 'liked' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="toggleLike"
+          >♥ {{item.likes}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-tip">和考友一起，把坚持变成习惯</view>
+</view>

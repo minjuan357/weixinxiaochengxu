@@ -1,0 +1,105 @@
+<!-- pages/mine/mine.wxml —— 我的 -->
+<view class="page">
+
+  <!-- 个人信息 -->
+  <view class="hero">
+    <view class="avatar">{{avatarChar}}</view>
+    <view class="user-info">
+      <view class="nickname">{{user.nickname || '微信用户'}}</view>
+      <view class="user-sub">学号 2024110529 · 考证通关锦囊</view>
+    </view>
+    <view class="edit-btn" bindtap="editNickname">编辑</view>
+  </view>
+
+  <!-- 学习统计 -->
+  <view class="card stats-card">
+    <view class="stat-item">
+      <text class="stat-num">{{stats.studyDays}}</text>
+      <text class="stat-label">打卡天数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.studyHours}}</text>
+      <text class="stat-label">学习小时</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.mistakeTotal}}</text>
+      <text class="stat-label">错题数量</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.collected}}</text>
+      <text class="stat-label">收藏资料</text>
+    </view>
+  </view>
+
+  <!-- 我的考证计划 -->
+  <view class="card">
+    <view class="section-title">
+      <text>我的考证计划</text>
+    </view>
+    <view wx:if="{{myExams.length === 0}}" class="empty">还没有加入考证计划，去首页日历看看吧～</view>
+    <view
+      class="exam-item"
+      wx:for="{{myExams}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goExam"
+    >
+      <view class="exam-icon">{{item.category}}</view>
+      <view class="exam-info">
+        <view class="exam-name">{{item.name}}<text class="custom-badge" wx:if="{{item.custom}}">自建</text></view>
+        <view class="muted">{{item.examDate}} · {{item.status}}</view>
+      </view>
+      <view class="exam-days" wx:if="{{item.days >= 0}}">
+        <text class="exam-days-num">{{item.days}}</text>
+        <text class="exam-days-unit">天</text>
+      </view>
+      <text class="exam-ended" wx:else>已结束</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goMaterials">
+      <text class="menu-icon">📚</text>
+      <text class="menu-name">我的资料收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goMistakes">
+      <text class="menu-icon">📝</text>
+      <text class="menu-name">我的错题本</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goCommunity">
+      <text class="menu-icon">🔥</text>
+      <text class="menu-name">学习打卡记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="toggleAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-name">关于本小程序</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="clearData">
+      <text class="menu-icon">🧹</text>
+      <text class="menu-name danger-text">清除本地数据</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer-tip">考证通关锦囊 · 微信小程序期末作品</view>
+  <view class="footer-tip">2024110529 闵娟</view>
+
+  <!-- 关于弹层 -->
+  <view class="mask" wx:if="{{showAbout}}" bindtap="toggleAbout">
+    <view class="about-panel" catchtap="noop">
+      <view class="about-title">考证通关锦囊</view>
+      <view class="about-desc">
+        面向大学生“考证党”的一站式信息与自律平台，提供考证日历、资料共享、考友圈打卡和错题本四大功能。
+      </view>
+      <view class="about-row"><text>版本</text><text>1.0.0</text></view>
+      <view class="about-row"><text>作者</text><text>2024110529 闵娟</text></view>
+      <view class="about-row"><text>数据存储</text><text>仅本机 Storage，不使用云服务</text></view>
+      <button class="primary-btn about-btn" bindtap="toggleAbout">知道了</button>
+    </view>
+  </view>
+</view>

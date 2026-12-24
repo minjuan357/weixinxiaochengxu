@@ -1,0 +1,87 @@
+/* app.wxss —— 全局样式：清新卡片风，主色 #4A6CF7 */
+page {
+  background: #F5F7FB;
+  color: #1F2637;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin: 24rpx 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(74, 108, 247, 0.08);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.section-title .more {
+  font-size: 24rpx;
+  color: #8A94A6;
+  font-weight: 400;
+}
+
+.muted {
+  color: #8A94A6;
+  font-size: 24rpx;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #4A6CF7, #7B8CFF);
+  color: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border: none;
+  line-height: 1.4;
+}
+
+.primary-btn::after {
+  border: none;
+}
+
+.ghost-btn {
+  background: #EEF2FF;
+  color: #4A6CF7;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  padding: 16rpx 0;
+  text-align: center;
+  border: none;
+  line-height: 1.4;
+}
+
+.ghost-btn::after {
+  border: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #EEF2FF;
+  color: #4A6CF7;
+}
+
+.empty {
+  text-align: center;
+  color: #A6B0C3;
+  font-size: 26rpx;
+  padding: 60rpx 0;
+}
+
+input,
+textarea {
+  font-size: 28rpx;
+}
